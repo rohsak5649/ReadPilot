@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "strict": true,
+    "skipLibCheck": false,
+    "noEmit": true
+  },
+  "include": [
+    "examples/consumer.ts",
+    "test/consumer.ts",
+    "test/temporal.d.ts",
+    "examples/react.ts",
+    "types/*.d.ts"
+  ]
+}

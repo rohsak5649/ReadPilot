@@ -1,0 +1,74 @@
+{
+  "name": "readpilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Firebase Firestore Read Optimization SDK and local developer analytics platform",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/sdk.js"
+    },
+    "./analyzer": {
+      "types": "./types/analyzer.d.ts",
+      "import": "./src/index.js"
+    },
+    "./scenario": {
+      "types": "./types/scenario.d.ts",
+      "import": "./src/scenario.js"
+    }
+  },
+  "scripts": {
+    "start": "node demo.js",
+    "dev": "node --watch demo.js",
+    "dashboard": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:integration": "node --test test/integration.test.js",
+    "benchmark": "node benchmarks/run-benchmarks.js",
+    "build": "npm run typecheck && node scripts/build.js",
+    "test:emulator": "node scripts/emulator.js",
+    "test:e2e": "playwright test",
+    "benchmark:compare": "node benchmarks/run-benchmarks.js --compare",
+    "test:unit": "node --test test/analyzer.test.js test/cache*.test.js test/core-security.test.js test/listeners-analytics.test.js test/sdk.test.js test/races.test.js test/quality.test.js",
+    "test:stress": "node --expose-gc --max-old-space-size=192 scripts/stress.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:package": "node scripts/package.js",
+    "verify": "npm test && npm run build && npm run test:package && npm run benchmark:compare && npm run test:stress"
+  },
+  "peerDependencies": {
+    "firebase": ">=10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "firebase": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src",
+    "types",
+    "server",
+    "public",
+    "benchmarks",
+    "examples",
+    "docs",
+    "server.js",
+    "demo.js",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@js-temporal/polyfill": "^0.5.1",
+    "@playwright/test": "^1.66.0",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^13.35.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "typescript": "5.9"
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "schema": "readpilot/1",
+  "version": "1.0.0",
+  "project": "Salon demo • analyze",
+  "mode": "analyze",
+  "bypass": false,
+  "generatedAt": "2026-12-14T13:44:21.174Z",
+  "session": {
+    "epoch": 1,
+    "authenticated": false
+  },
+  "features": [
+    {
+      "feature": "Services",
+      "requests": 1,
+      "calls": 1,
+      "documents": 100,
+      "reused": 0,
+      "overlaps": 0,
+      "potential": 0,
+      "failures": 0,
+      "unmeasured": 0,
+      "sdkCached": 0,
+      "l1Hits": 0,
+      "l2Hits": 0,
+      "l3Hits": 0,
+      "sharedPending": 0,
+      "emptyQueries": 0,
+      "budget": null,
+      "latency": {
+        "avgMs": 2.2,
+        "p50Ms": 2.2,
+        "p95Ms": 2.2,
+        "p99Ms": 2.2,
+        "samples": 1
+      },
+      "recommendation": ""
+    },
+    {
+      "feature": "Offers",
+      "requests": 1,
+      "calls": 1,
+      "documents": 100,
+      "reused": 0,
+      "overlaps": 1,
+      "potential": 0,
+      "failures": 0,
+      "unmeasured": 0,
+      "sdkCached": 0,
+      "l1Hits": 0,
+      "l2Hits": 0,
+      "l3Hits": 0,
+      "sharedPending": 0,
+      "emptyQueries": 0,
+      "budget": null,
+      "latency": {
+        "avgMs": 1.44,
+        "p50Ms": 1.44,
+        "p95Ms": 1.44,
+        "p99Ms": 1.44,
+        "samples": 1
+      },
+      "recommendation": ""
+    },
+    {
+      "feature": "Billing",
+      "requests": 1,
+      "calls": 1,
+      "documents": 100,
+      "reused": 0,
+      "overlaps": 0,
+      "potential": 0,
+      "failures": 0,
+      "unmeasured": 0,
+      "sdkCached": 0,
+      "l1Hits": 0,
+      "l2Hits": 0,
+      "l3Hits": 0,
+      "sharedPending": 0,
+      "emptyQueries": 0,
+      "budget": null,
+      "latency": {
+        "avgMs": 0.1,
+        "p50Ms": 0.1,
+        "p95Ms": 0.1,
+        "p99Ms": 0.1,
+        "samples": 1
+      },
+      "recommendation": ""
+    },
+    {
+      "feature": "Membership",
+      "requests": 1,
+      "calls": 1,
+      "documents": 100,
+      "reused": 0,
+      "overlaps": 0,
+      "potential": 0,
+      "failures": 0,
+      "unmeasured": 0,
+      "sdkCached": 0,
+      "l1Hits": 0,
+      "l2Hits": 0,
+      "l3Hits": 0,
+      "sharedPending": 0,
+      "emptyQueries": 0,
+      "budget": null,
+      "latency": {
+        "avgMs": 0.05,
+        "p50Ms": 0.05,
+        "p95Ms": 0.05,
+        "p99Ms": 0.05,
+        "samples": 1
+      },
+      "recommendation": ""
+    },
+    {
+      "feature": "Spin",
+      "requests": 1,
+      "calls": 1,
+      "documents": 100,
+      "reused": 0,
+      "overlaps": 0,
+      "potential": 0,
+      "failures": 0,
+      "unmeasured": 0,
+      "sdkCached": 0,
+      "l1Hits": 0,
+      "l2Hits": 0,
+      "l3Hits": 0,
+      "sharedPending": 0,
+      "emptyQueries": 0,
+      "budget": null,
+      "latency": {
+        "avgMs": 0.05,
+        "p50Ms": 0.05,
+        "p95Ms": 0.05,
+        "p99Ms": 0.05,
+        "samples": 1
+      },
+      "recommendation": ""
+    }
+  ],
+  "queries": [
+    {
+      "query": "activeServices",
+      "features": [
+        "Services",
+        "Offers",
+        "Billing",
+        "Membership",
+        "Spin"
+      ],
+      "dataScope": "public",
+      "multipleIdentities": false,
+      "hasWhere": false,
+      "hasLimit": false,
+      "collectionPath": null,
+      "requests": 5,
+      "calls": 5,
+      "documents": 500,
+      "maxDocSize": 100,
+      "reused": 0,
+      "overlaps": 1,
+      "potential": 0,
+      "l1Hits": 0,
+      "l2Hits": 0,
+      "l3Hits": 0,
+      "sdkCached": 0,
+      "sharedPending": 0,
+      "emptyQueries": 0,
+      "invalidations": 0,
+      "targetedPatches": 0,
+      "failures": 0,
+      "unmeasured": 0,
+      "bypasses": 0,
+      "latency": {
+        "avgMs": 0.77,
+        "p50Ms": 0.1,
+        "p95Ms": 2.2,
+        "p99Ms": 2.2,
+        "samples": 5
+      },
+      "callTimestamps": [
+        1797255861170,
+        1797255861170,
+        1797255861170,
+        1797255861170,
+        1797255861170
+      ]
+    }
+  ],
+  "totals": {
+    "committedMutations": 0,
+    "applicationRequests": 5,
+    "serverConfirmed": 0,
+    "documentMisses": 0,
+    "aborted": 0,
+    "timeouts": 0,
+    "backgroundRefreshes": 0,
+    "staleFallbacks": 0,
+    "requests": 5,
+    "loaderExecutions": 5,
+    "l1Hits": 0,
+    "l2Hits": 0,
+    "l3Hits": 0,
+    "sdkCacheResponses": 0,
+    "sharedPending": 0,
+    "documentsReturned": 500,
+    "documentsReused": 0,
+    "emptyQueries": 0,
+    "unmeasured": 0,
+    "failures": 0,
+    "invalidations": 3,
+    "targetedPatches": 0,
+    "bypasses": 0,
+    "cacheHits": 0,
+    "avoidedLoaderOps": 0,
+    "cacheHitRatio": 0,
+    "latency": {
+      "avgMs": 0.77,
+      "p50Ms": 0.1,
+      "p95Ms": 2.2,
+      "p99Ms": 2.2,
+      "samples": 5
+    }
+  },
+  "savings": {
+    "source": "measured-sdk-estimate",
+    "estimatedBaselineDocuments": 500,
+    "measuredReturnedDocuments": 500,
+    "estimatedAvoidedDocuments": 0,
+    "estimatedReductionPercent": 0,
+    "verifiedCloudUsage": null,
+    "billingDisclaimer": "Document counts reflect SDK loader outputs and estimated avoided retrievals. They do not represent verified Firebase billing (empty queries still bill at least 1 read, and Security Rules, index entries, listeners, and retries affect cloud billing)."
+  },
+  "cache": {
+    "entries": 0,
+    "maxEntries": 100,
+    "bytes": 0,
+    "maxBytes": 16777216,
+    "version": "1",
+    "stats": {
+      "hits": 0,
+      "staleHits": 0,
+      "misses": 0,
+      "sets": 0,
+      "evictions": 0,
+      "invalidations": 0,
+      "expirations": 0
+    },
+    "items": [],
+    "persistent": {
+      "available": false
+    },
+    "server": null
+  },
+  "listeners": 3,
+  "subscribers": 3,
+  "listenerDetails": {
+    "activeListeners": 3,
+    "activeSubscribers": 3,
+    "stats": {
+      "physicalRegistrations": 3,
+      "logicalSubscriptions": 3,
+      "duplicatesAvoided": 0,
+      "updatesReceived": 3,
+      "reconnections": 0,
+      "docsAdded": 0,
+      "docsModified": 0,
+      "docsRemoved": 0,
+      "errors": 0
+    },
+    "streams": [
+      {
+        "label": "activeServices",
+        "dataScope": "public",
+        "shared": false,
+        "subscribers": 1,
+        "updates": 1,
+        "lifetimeMs": 10,
+        "paused": false,
+        "gracePending": false,
+        "lastUpdateAt": 1797255861164
+      },
+      {
+        "label": "activeServices",
+        "dataScope": "public",
+        "shared": false,
+        "subscribers": 1,
+        "updates": 1,
+        "lifetimeMs": 9,
+        "paused": false,
+        "gracePending": false,
+        "lastUpdateAt": 1797255861164
+      },
+      {
+        "label": "activeServices",
+        "dataScope": "public",
+        "shared": false,
+        "subscribers": 1,
+        "updates": 1,
+        "lifetimeMs": 9,
+        "paused": false,
+        "gracePending": false,
+        "lastUpdateAt": 1797255861164
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "id": "overlap:activeServices",
+      "category": "duplicate-concurrent-queries",
+      "feature": "Services",
+      "queryId": "activeServices",
+      "observedBehavior": "1 overlapping requests executed concurrently for \"activeServices\".",
+      "evidence": {
+        "requests": 5,
+        "loaderCalls": 5,
+        "overlaps": 1,
+        "documentsReturned": 500
+      },
+      "estimatedImpact": "Up to ~100 avoidable document retrievals per session (estimate).",
+      "recommendedSolution": "Enable single-flight request deduplication (`dedupe: true`) after verifying identical auth/permission scope.",
+      "implementationExample": "queries: { \"activeServices\": { ...adapter, dedupe: true } }",
+      "tradeOffs": "All concurrent callers share the same snapshot reference; treat returned snapshots as immutable.",
+      "freshnessRisk": "Low — deduplication only shares in-flight reads executing simultaneously.",
+      "confidence": "medium"
+    },
+    {
+      "id": "repeated:activeServices",
+      "category": "repeated-identical-queries",
+      "feature": "Services",
+      "queryId": "activeServices",
+      "observedBehavior": "\"activeServices\" executed 5 times returning 500 total documents with 0 cache hits.",
+      "evidence": {
+        "calls": 5,
+        "documents": 500,
+        "avgDocsPerCall": 100,
+        "policy": "public"
+      },
+      "estimatedImpact": "Up to ~400 documents potentially reusable within an approved TTL.",
+      "recommendedSolution": "Enable TTL caching (`cache: true, ttlMs: 60000`) and consider L3/CDN shared caching for this public dataset.",
+      "implementationExample": "queries: { \"activeServices\": { ...adapter, cache: true, ttlMs: 60000 } }",
+      "tradeOffs": "Cached reads may serve data up to TTL ms old unless paired with targeted write invalidation.",
+      "freshnessRisk": "Low",
+      "confidence": "high"
+    },
+    {
+      "id": "scan:activeServices",
+      "category": "missing-pagination-or-limit",
+      "feature": "Services",
+      "queryId": "activeServices",
+      "observedBehavior": "\"activeServices\" returned 100 documents in a single read without a limit.",
+      "evidence": {
+        "maxDocSize": 100,
+        "hasWhere": false,
+        "hasLimit": false,
+        "totalDocs": 500
+      },
+      "estimatedImpact": "High — unbounded scans grow linearly with collection size and increase latency and Firestore read costs.",
+      "recommendedSolution": "Add pagination (`limit(25)` + `startAfter` cursor), targeted indexed filters, or a materialized summary document.",
+      "implementationExample": "query(collection(db, 'items'), orderBy('updatedAt', 'desc'), limit(25))",
+      "tradeOffs": "Requires cursor state management and composite indexes for filtered + ordered queries.",
+      "freshnessRisk": "None — pagination preserves live data freshness.",
+      "confidence": "medium"
+    },
+    {
+      "id": "dup-listener:activeServices",
+      "category": "duplicate-listeners",
+      "feature": "activeServices",
+      "queryId": "activeServices",
+      "observedBehavior": "3 separate unshared listeners are active for \"activeServices\".",
+      "evidence": {
+        "activeListeners": 3
+      },
+      "estimatedImpact": "Sharing one ReadPilot listener avoids duplicate local snapshot processing and ensures consistent state across components.",
+      "recommendedSolution": "Enable `shareListener: true` on the registered query after confirming identical permission scope.",
+      "implementationExample": "queries: { \"activeServices\": { ...adapter, shareListener: true } }",
+      "tradeOffs": "Firebase SDK already multiplexes some identical queries; fewer SDK registrations do not automatically equal proportional billing reductions.",
+      "freshnessRisk": "None — live updates remain real-time.",
+      "confidence": "high"
+    }
+  ],
+  "budgets": {
+    "limits": [
+      {
+        "name": "activeServices",
+        "scope": "query",
+        "documents": 500,
+        "budget": 120
+      }
+    ],
+    "passed": false,
+    "violations": [
+      {
+        "scope": "query",
+        "name": "activeServices",
+        "documents": 500,
+        "budget": 120,
+        "overage": 380
+      }
+    ],
+    "warnings": []
+  }
+}

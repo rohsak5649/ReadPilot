@@ -1,0 +1,1 @@
+{"firestore":{"rules":"test/firestore.rules"},"emulators":{"firestore":{"host":"127.0.0.1","port":18086},"ui":{"enabled":false},"singleProjectMode":true}}

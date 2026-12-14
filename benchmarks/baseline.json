@@ -1,0 +1,64 @@
+{
+  "features": [
+    {
+      "feature": "A",
+      "documents": 100
+    },
+    {
+      "feature": "B",
+      "documents": 100
+    },
+    {
+      "feature": "C",
+      "documents": 100
+    },
+    {
+      "feature": "D",
+      "documents": 196
+    },
+    {
+      "feature": "E",
+      "documents": 1
+    },
+    {
+      "feature": "F",
+      "documents": 1
+    },
+    {
+      "feature": "G",
+      "documents": 62
+    },
+    {
+      "feature": "H",
+      "documents": 50010
+    },
+    {
+      "feature": "I",
+      "documents": 106
+    },
+    {
+      "feature": "J",
+      "documents": 200
+    },
+    {
+      "feature": "K",
+      "documents": 1000
+    },
+    {
+      "feature": "L",
+      "documents": 245
+    },
+    {
+      "feature": "M",
+      "documents": 10
+    },
+    {
+      "feature": "N",
+      "documents": 300
+    },
+    {
+      "feature": "O",
+      "documents": 1000
+    }
+  ]
+}

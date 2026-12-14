@@ -1,0 +1,11 @@
+# Security and privacy
+
+Create one engine per authenticated application session or server request. Recreate it after logout, permission or tenant changes, and rebind user-specific Firebase references. setSession cancels outstanding reads and closes subscriptions. It does not change Firebase Auth or authorize a new reference. A previously delivered object cannot be recalled. Keep Firebase Rules authoritative, clear UI state on transitions and handle AbortError.
+
+Local reports include developer labels, counts and timing. Use non-sensitive static project names, feature names and query labels. Labels are not reliable anonymization. Application-supplied values must never contain customer data. Review exported files before sharing.
+
+Telemetry is off unless enabled by both ends. Set READPILOT_TELEMETRY_TOKEN in the local process environment before starting the dashboard. Pass a matching ephemeral token to the SDK via telemetry.enabled and telemetry.token. Set endpoint to the actual loopback port. Connect in Settings with the same token. Do not embed secrets in shipped applications. Only same-origin browser requests and trusted local non-browser tools are supported. Cross-origin browser apps should export reports or use an authorized local server integration.
+
+The wire projection replaces labels with ordinal names and forwards numeric counters only, plus mode, schema and generation time. Ordinals are report-local. Pending reports coalesce. HTTP payloads are limited to 256 KiB. The server retains at most 25 snapshots in memory and caps event streams at eight. Slow readers disconnect. Disconnecting the UI preserves snapshots until explicit clearing or reload. Clear Server Buffer affects telemetry history only. Local imports and report exports do not change SDK cache state. The CLI and test logs are local. No Firebase writes are used for analytics.
+
+Storage namespaces must only contain approved public DTOs. Treat localStorage as user-modifiable. Do not use cache data to authorize access or confirm a purchase. Account changes do not purge an external public store. Proxies, remote deployment, multi-user dashboard hosting and automatic remote auth integration are outside this release.

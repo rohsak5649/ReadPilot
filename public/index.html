@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ReadPilot · Firestore Read Optimization Platform</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#4f46e5" />
+            <path d="M7 17 29 7 19 29l-3-9z" fill="#ffffff" />
+            <path d="M16 20 29 7 14 19" fill="#a5b4fc" />
+          </svg>
+          <div>
+            <strong>ReadPilot</strong>
+            <span class="ver">SDK v1.0 · Local</span>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button class="nav-item active" data-section="overview"><span>01</span>Overview</button>
+          <button class="nav-item" data-section="projects"><span>02</span>Projects</button>
+          <button class="nav-item" data-section="analytics"><span>03</span>Read Analytics</button>
+          <button class="nav-item" data-section="inspector"><span>04</span>Query Inspector</button>
+          <button class="nav-item" data-section="cache"><span>05</span>Cache Management</button>
+          <button class="nav-item" data-section="listeners"><span>06</span>Listener Monitor</button>
+          <button class="nav-item" data-section="recommendations"><span>07</span>Recommendations</button>
+          <button class="nav-item" data-section="comparison"><span>08</span>Before vs After</button>
+          <button class="nav-item" data-section="budgets"><span>09</span>Read Budgets</button>
+          <button class="nav-item" data-section="cost"><span>10</span>Cost Estimator</button>
+          <button class="nav-item" data-section="benchmarks"><span>11</span>Benchmarks</button>
+          <button class="nav-item" data-section="integration"><span>12</span>SDK Integration</button>
+          <button class="nav-item" data-section="reports"><span>13</span>Reports</button>
+          <button class="nav-item" data-section="settings"><span>14</span>Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-pill" id="sse-status"><i class="dot"></i><span>Telemetry idle</span></div>
+          <button id="theme-toggle" class="btn-ghost" title="Toggle light/dark theme">Dark mode</button>
+        </div>
+      </aside>
+
+      <div class="main-col">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="menu-toggle" class="btn-ghost mobile-only" aria-label="Toggle menu">☰</button>
+            <div>
+              <h1 id="page-title">Overview</h1>
+              <p class="subtitle" id="page-subtitle">Firestore reads and cache activity</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <select id="report-selector" aria-label="Active report" hidden></select>
+            <button id="quick-import" class="btn-secondary">+ Import JSON</button>
+            <input type="file" id="file-input" accept=".json,application/json" hidden />
+          </div>
+        </header>
+
+        <div id="banner-error" class="alert-error" role="alert" hidden></div>
+
+        <main class="content">
+          <!-- 01. OVERVIEW -->
+          <section class="view" id="view-overview">
+            <div id="welcome" class="welcome">
+              <div>
+                <span class="eyebrow">LOCAL WORKSPACE</span>
+                <h2>Where do your reads go?</h2>
+                <p>Inspect SDK activity by feature, find repeated queries and check read budgets.</p>
+                <div class="btn-row">
+                  <button class="btn-primary" id="explore">Explore sample data</button
+                  ><button class="btn-secondary" data-jump="integration">Connect your SDK →</button>
+                </div>
+              </div>
+              <svg viewBox="0 0 270 140" width="270" aria-hidden="true">
+                <g transform="translate(135 25)" stroke="currentColor" stroke-width="2">
+                  <path fill="currentColor" opacity=".15" d="M-110 41 0 0 110 41 0 82Z" />
+                  <path
+                    fill="none"
+                    d="M-110 41 0 0 110 41 0 82ZM-110 54 0 95 110 54M-110 67 0 108 110 67"
+                  />
+                  <path fill="currentColor" d="M-37 38 46 20 -4 61 -6 45Z" />
+                  <circle cx="-65" cy="24" r="5" />
+                  <circle cx="65" cy="58" r="5" />
+                </g>
+              </svg>
+            </div>
+            <div id="mix" class="card" hidden></div>
+            <div class="kpi-grid" id="overview-kpis"></div>
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h2>Source Breakdown</h2>
+                  <span class="pill" id="overview-source-label">No report loaded</span>
+                </div>
+                <div id="overview-breakdown" class="empty-state">
+                  Import a ReadPilot JSON report or run a simulation to inspect metrics.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h2>Top Recommendations</h2>
+                  <button class="btn-link" data-jump="recommendations">View all →</button>
+                </div>
+                <div id="overview-recs" class="empty-state">No recommendations yet.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02. PROJECTS -->
+          <section class="view" id="view-projects" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>Loaded Project Reports</h2>
+                <div class="btn-row">
+                  <button id="btn-load-sample-report" class="btn-secondary">
+                    Load sample report (Demo)
+                  </button>
+                  <button id="btn-clear-reports" class="btn-ghost">Clear all</button>
+                </div>
+              </div>
+              <p class="hint">
+                Reports remain local in this browser tab and localhost memory. No production data is sent
+                externally.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Project</th>
+                      <th>Mode</th>
+                      <th>Requests</th>
+                      <th>Loader Calls</th>
+                      <th>Docs Returned</th>
+                      <th>Docs Reused</th>
+                      <th>Listeners</th>
+                      <th>Generated</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="projects-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03. READ ANALYTICS -->
+          <section class="view" id="view-analytics" hidden>
+            <div class="kpi-grid" id="analytics-kpis"></div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Feature Read Distribution</h2>
+                <span class="pill">Measured SDK Activity</span>
+              </div>
+              <p class="hint">
+                Document counts reflect SDK loader outputs (including Firebase local cache snapshots) and
+                do not equal verified Firebase billing.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Requests</th>
+                      <th>Loader Calls</th>
+                      <th>Docs Returned</th>
+                      <th>Docs Reused</th>
+                      <th>Overlaps</th>
+                      <th>SDK Cache</th>
+                      <th>Empty Queries</th>
+                      <th>Errors</th>
+                      <th>Avg Latency</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analytics-features"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04. QUERY INSPECTOR -->
+          <section class="view" id="view-inspector" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>Query Inspector</h2>
+                <input
+                  type="search"
+                  id="query-search"
+                  aria-label="Filter queries"
+                  class="input"
+                  placeholder="Filter by query or feature..."
+                />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Query</th>
+                      <th>Features</th>
+                      <th>Scope</th>
+                      <th>Requests</th>
+                      <th>Calls</th>
+                      <th>Docs</th>
+                      <th>L1/L2/L3 Hits</th>
+                      <th>Overlaps</th>
+                      <th>Avg / p95</th>
+                      <th>Invalidations</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inspector-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05. CACHE MANAGEMENT -->
+          <section class="view" id="view-cache" hidden>
+            <div class="kpi-grid" id="cache-kpis"></div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Active L1 Cache Entries (Metadata Only)</h2>
+                <span class="pill">No raw document contents</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Query Label</th>
+                      <th>Scope</th>
+                      <th>Docs</th>
+                      <th>Hits</th>
+                      <th>Age</th>
+                      <th>TTL</th>
+                      <th>Est. Memory</th>
+                      <th>Tags</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cache-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06. LISTENER MONITOR -->
+          <section class="view" id="view-listeners" hidden>
+            <div class="kpi-grid" id="listener-kpis"></div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Active Source Listeners</h2>
+                <span class="pill">Real-Time Subscriptions</span>
+              </div>
+              <p class="hint">
+                Tracks ReadPilot physical listener registrations separately from logical subscribers.
+                Firebase SDK already multiplexes some identical queries.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Query Label</th>
+                      <th>Scope</th>
+                      <th>Shared</th>
+                      <th>Subscribers</th>
+                      <th>Updates</th>
+                      <th>Lifetime</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listeners-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 07. OPTIMIZATION RECOMMENDATIONS -->
+          <section class="view" id="view-recommendations" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>Optimization Recommendations</h2>
+                <span class="pill" id="recs-count">0 findings</span>
+              </div>
+              <p class="hint">
+                Evidence-based recommendations generated from observed metrics. ReadPilot never modifies
+                query filters, limits, or permissions automatically.
+              </p>
+              <div id="recommendations-list" class="rec-list"></div>
+            </div>
+          </section>
+
+          <!-- 08. BEFORE VS AFTER COMPARISON -->
+          <section class="view" id="view-comparison" hidden>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>
+                    Before vs After Simulation <span class="pill pill-demo">Demo / Simulation</span>
+                  </h2>
+                  <p class="hint">
+                    Reproducible local comparison on a 100-document snapshot workload. First 2 requests
+                    overlap; subsequent requests reuse L1 cache within TTL.
+                  </p>
+                </div>
+                <div class="btn-row">
+                  <select id="demo-count" class="input" aria-label="Request count">
+                    <option value="5">5 requests</option>
+                    <option value="10">10 requests</option>
+                    <option value="20" selected>20 requests</option>
+                  </select>
+                  <button id="demo-run" class="btn-primary">Run Simulation</button>
+                </div>
+              </div>
+              <div class="kpi-grid" id="demo-kpis"></div>
+              <div class="grid-2">
+                <div>
+                  <h3>Cumulative Documents Fetched</h3>
+                  <p class="hint">By request · dashed baseline · solid optimized</p>
+                  <div
+                    id="demo-chart"
+                    role="img"
+                    aria-label="Cumulative documents by request. Dashed baseline and solid optimized."
+                    class="chart-box"
+                  ></div>
+                </div>
+                <div>
+                  <h3>Metric Comparison</h3>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Metric</th>
+                          <th>Baseline</th>
+                          <th>Optimized</th>
+                        </tr>
+                      </thead>
+                      <tbody id="demo-comparison"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="card-sub">
+                <div class="card-head">
+                  <h3>Request Log</h3>
+                  <select id="demo-filter" class="input" aria-label="Filter log">
+                    <option value="">All sources</option>
+                    <option value="Database">Database</option>
+                    <option value="Shared">Shared</option>
+                    <option value="Cache hit">Cache hit</option>
+                  </select>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Query</th>
+                        <th>Source</th>
+                        <th>Fetched</th>
+                        <th>Saved</th>
+                        <th>Latency</th>
+                      </tr>
+                    </thead>
+                    <tbody id="demo-events"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 09. READ BUDGETS -->
+          <section class="view" id="view-budgets" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>Read Budgets & CI Protection</h2>
+                <span class="pill" id="budget-status-pill">No budgets configured</span>
+              </div>
+              <p class="hint">
+                Configure per-feature, per-query, and session budgets in ReadPilot and run
+                <code>pilot.assertBudgets()</code> in CI to block read regressions.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Documents Returned</th>
+                      <th>Budget</th>
+                      <th>Usage</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="budgets-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10. COST ESTIMATOR -->
+          <section class="view" id="view-cost" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>Configurable Firestore Cost Estimator</h2>
+                <span class="pill pill-demo">Estimate Only · Configurable Pricing</span>
+              </div>
+              <p class="hint">
+                Enter your region's current Firestore pricing and observed monthly volumes. Currency
+                changes the display unit only. Compute and network fees are excluded.
+              </p>
+              <div class="form-grid">
+                <label
+                  >Currency
+                  <select id="cost-currency" class="input">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="INR">INR (₹)</option>
+                  </select>
+                </label>
+                <label
+                  >Price per 100k Reads
+                  <input type="number" id="cost-read-price" class="input" step="0.001" value="0.06" />
+                </label>
+                <label
+                  >Price per 100k Writes
+                  <input type="number" id="cost-write-price" class="input" step="0.001" value="0.18" />
+                </label>
+                <label
+                  >Storage Price per GiB/mo
+                  <input type="number" id="cost-storage-price" class="input" step="0.01" value="0.18" />
+                </label>
+                <label
+                  >Baseline Monthly Reads
+                  <input
+                    type="number"
+                    id="cost-baseline-reads"
+                    class="input"
+                    step="10000"
+                    value="5000000"
+                  />
+                </label>
+                <label
+                  >Estimated Reduction (%)
+                  <input
+                    type="number"
+                    id="cost-reduction-pct"
+                    class="input"
+                    min="-100"
+                    max="99.9"
+                    step="0.5"
+                    value="85"
+                  />
+                </label>
+                <label
+                  >Additional Monthly Writes (e.g. summaries)
+                  <input type="number" id="cost-extra-writes" class="input" step="1000" value="50000" />
+                </label>
+                <label
+                  >Additional Storage (GiB)
+                  <input type="number" id="cost-storage-gb" class="input" step="0.5" value="2" />
+                </label>
+              </div>
+              <div class="kpi-grid" id="cost-results"></div>
+              <p class="hint">
+                Assumptions: Excludes free-tier daily quotas, network egress, index-entry minimum
+                charges, and Cloud Functions compute unless added separately. Verify against Google Cloud
+                Billing.
+              </p>
+            </div>
+          </section>
+
+          <!-- 11. PERFORMANCE BENCHMARKS -->
+          <section class="view" id="view-benchmarks" hidden>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Reproducible Benchmark Suite (Scenarios A–O)</h2>
+                  <p class="hint">
+                    Executes real ReadPilot SDK scenarios on the local server and verifies result
+                    equivalence.
+                  </p>
+                </div>
+                <button id="btn-run-benchmarks" class="btn-primary">Run Benchmarks (A–O)</button>
+              </div>
+              <div id="benchmarks-status" class="hint"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Scenario</th>
+                      <th>Baseline</th>
+                      <th>Optimized</th>
+                      <th>Extra Writes</th>
+                      <th>Change in units</th>
+                      <th>Time</th>
+                      <th>Equivalence</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchmarks-table">
+                    <tr>
+                      <td colspan="9" class="empty-cell">
+                        Click "Run Benchmarks (A–O)" to execute live local benchmarks.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 12. SDK INTEGRATION -->
+          <section class="view" id="view-integration" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>SDK Quick Integration</h2>
+                <button id="btn-copy-snippet" class="btn-secondary">Copy snippet</button>
+              </div>
+              <p class="hint">
+                Install locally via tarball (`npm pack`) or path, register queries explicitly, and start
+                in <code>analyze</code> mode.
+              </p>
+              <pre class="code-block" id="sdk-snippet">
+import { ReadPilot, firestoreQuery, DATA_POLICIES } from 'readpilot';
+import { collection, query, where, getDocs, onSnapshot } from 'firebase/firestore';
+
+const activeProducts = query(collection(db, 'products'), where('status', '==', 'active'));
+
+const pilot = new ReadPilot({
+  project: 'My Application',
+  mode: 'analyze',
+  session: { userId: auth.currentUser?.uid ?? null, tenantId: 'default' },
+  budgets: { Homepage: 50, Catalog: 120 },
+  queries: {
+    activeProducts: {
+      ...firestoreQuery(activeProducts, {
+        getDocs,
+        onSnapshot,
+        descriptor: { collectionPath: 'products', where: [{ field: 'status', op: '==', value: 'active' }] }
+      }),
+      policy: DATA_POLICIES.PRIVATE,
+      cache: true,
+      ttlMs: 60000,
+      dedupe: true,
+      shareListener: true
+    }
+  }
+});
+
+const snap = await pilot.get('activeProducts', { feature: 'Homepage' });
+const stop = pilot.watch('activeProducts', s => console.log('Live docs:', s.size));
+console.log(pilot.exportReport());</pre>
+            </div>
+          </section>
+
+          <!-- 13. REPORTS -->
+          <section class="view" id="view-reports" hidden>
+            <div class="grid-2">
+              <div class="card">
+                <h2>Import Report JSON</h2>
+                <p class="hint">
+                  Paste the output of <code>pilot.exportReport()</code> or
+                  <code>JSON.stringify(pilot.report())</code>.
+                </p>
+                <textarea
+                  id="paste-json"
+                  aria-label="Report JSON"
+                  maxlength="262144"
+                  class="textarea"
+                  placeholder='{"schema":"readpilot/1", ...}'
+                ></textarea>
+                <div class="btn-row">
+                  <button id="btn-import-paste" class="btn-primary">Import Pasted JSON</button>
+                  <button id="btn-import-file" class="btn-secondary">Choose File</button>
+                </div>
+              </div>
+              <div class="card">
+                <h2>Export Active Report</h2>
+                <p class="hint">
+                  Download the currently selected report as machine-readable JSON for CI archives or team
+                  review.
+                </p>
+                <pre class="code-block compact" id="report-preview">No report selected.</pre>
+                <button id="btn-export-report" class="btn-secondary">Download JSON</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 14. SETTINGS -->
+          <section class="view" id="view-settings" hidden>
+            <div class="grid-2">
+              <div class="card">
+                <h2>Appearance & Workspace</h2>
+                <div class="setting-row">
+                  <div>
+                    <strong>Color Theme</strong>
+                    <p class="hint">Switch between light and dark developer themes.</p>
+                  </div>
+                  <button id="settings-theme-btn" class="btn-secondary">Toggle Theme</button>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>Clear Local Server Telemetry</strong>
+                    <p class="hint">
+                      Removes all in-memory reports buffered on the local ReadPilot server.
+                    </p>
+                  </div>
+                  <button id="btn-clear-server" disabled class="btn-secondary">
+                    Clear Server Buffer
+                  </button>
+                </div>
+              </div>
+              <div class="card">
+                <h2>Local Live Telemetry (Opt-In)</h2>
+                <p class="hint">
+                  Disabled by default in the SDK. When opted in, apps POST aggregate-only metrics to
+                  localhost.
+                </p>
+                <p class="hint">
+                  Set READPILOT_TELEMETRY_TOKEN before starting the server. Use the same token here and
+                  in your local SDK.
+                </p>
+                <div class="btn-row">
+                  <input
+                    id="token"
+                    type="password"
+                    class="input"
+                    aria-label="Local telemetry token"
+                    placeholder="Local token"
+                    autocomplete="off"
+                  /><button class="btn-primary" disabled id="connect">Connect</button>
+                </div>
+                <div id="telemetry-config-box" class="code-block compact">Loading server config...</div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# Consistency and failure behavior
+
+L1 defaults to 100 entries, 16 MiB of estimated payload and 30 seconds. TTL starts at resolution. Jitter from 0 to 1 shortens the configured local expiry. TTL zero permits only simultaneous joins for cache-enabled reads. L1 uses LRU, tag indexes and lazy expiry plus disposable timers. Byte measurement samples data and cannot provide a hard heap limit.
+
+L2 requires public DTOs and synchronous enumerable Storage. The default is 50 entries and about 4 MiB encoded. Storage keys include public parameters and descriptors. Use only non-sensitive inputs. Entries have timestamps, schema version and tags. Incompatible data becomes a miss. Bump cacheVersion on schema changes. Two clients can see shared invalidations by re-reading storage and comparing its revision before publishing. Web Storage lacks atomic compare-and-set across processes. Avoid it for consistency-critical data.
+
+L3 requires an explicitly public shared dataset. The default store is in-process. External stores implement get, invalidate, invalidateByTag, clear and atomic setIfCurrent(key, value, options, revision). Return a fresh item or a miss with its revision. Advance the revision on every invalidation including absent keys and pending tagged misses. A global store epoch is sufficient. Enforce TTL and capacity within the external store. Publication failure preserves the successful source read. Invalidation failure disables reuse on that wrapper. Coordinate other instances separately.
+
+L4 only produces headers. CDN purging and private authorization remain host responsibilities. Use no-store for anything user-specific. Avoid combining long downstream lifetimes with expiring upstream data.
+
+Public L1 can opt into staleWhileRevalidateMs, or staleIfError with staleIfErrorMs defaulting to 30 seconds. Only unavailable and deadline-exceeded source errors qualify. Abort, access denial and authentication errors do not. Refresh fences all old variants. An already running ordinary read can still return its original result to its existing caller. A session change rejects pending consumers instead.
+
+For real Firestore writes the safe default is refetch. Native snapshots, transforms, merge options, dotted updates, cursors, limited queries and uncertain membership must be invalidated. Simple synthetic snapshots support scalar equality and numeric ordering. The SDK delegates optimistic UI state to Firebase. Writes outside the adapters require explicit invalidation or a listener. For missed events, reload from the authoritative source.
+
+Catalog snapshot revisions advance on conditional publication. Event sequence numbers must be contiguous. Older events are skipped and gaps require reconciliation against a source with a trustworthy watermark. Summary stores should implement get(id) and compareAndSet(id, next, expectedRevision). Legacy set/saveSnapshot are for serialized writers only. Summary event history is bounded. Expired summaries return null to signal recovery. Serialize reconciliation against source changes. DistributedCounter is an in-process example.
